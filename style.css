@@ -1,0 +1,135 @@
+/* youtube-ai-news のサイト。外のフォントやスクリプトは読み込まない。 */
+:root {
+  --bg: #fbfbfa;
+  --fg: #1d1f22;
+  --muted: #5b6168;
+  --line: #e3e4e6;
+  --card: #ffffff;
+  --accent: #2f5fa8;
+  --note-bg: #f3f5f8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --fg: #e7e8ea;
+    --muted: #a3a8ae;
+    --line: #2c3036;
+    --card: #1b1e22;
+    --accent: #8fb3ec;
+    --note-bg: #1f2328;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+
+header.site {
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+header.site .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+.app-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--fg);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+nav.site { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.92rem; }
+nav.site a { text-decoration: none; color: var(--muted); }
+nav.site a:hover, nav.site a[aria-current="page"] { color: var(--fg); text-decoration: underline; }
+
+main { padding: 2.25rem 0 3rem; }
+
+h1 { font-size: 1.6rem; line-height: 1.4; margin: 0 0 0.4rem; }
+h2 {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin: 2.25rem 0 0.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+h1 + .updated + h2, h1 + p + h2 { border-top: 0; padding-top: 0; }
+
+.updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.5rem; }
+.lead { font-size: 1.08rem; margin: 0.75rem 0 1.5rem; }
+
+ul { padding-left: 1.3rem; }
+li { margin: 0.3rem 0; }
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--note-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  background: var(--note-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+  margin: 1.25rem 0;
+}
+.note p { margin: 0; }
+
+.links { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 0.6rem; }
+.links a {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.links a span { display: block; font-weight: 400; font-size: 0.88rem; color: var(--muted); }
+.links a:hover { border-color: var(--accent); }
+
+section.en {
+  margin-top: 2.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 0.95rem;
+}
+section.en h2 { margin-top: 0; padding-top: 0; border-top: 0; font-size: 1rem; }
+section.en ul { margin-bottom: 0; }
+
+footer.site {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 1.25rem 0 2rem;
+}
+footer.site p { margin: 0.3rem 0; }
+footer.site a { color: var(--muted); }
